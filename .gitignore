@@ -35,3 +35,9 @@ coverage/
 
 # local agent notes (do not commit in public repo)
 AGENTS.md
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example
