@@ -1,0 +1,161 @@
+---
+import { translations } from '../i18n/translations';
+
+interface Props {
+  lang: 'en' | 'es' | 'pt';
+}
+
+const { lang } = Astro.props;
+const i18n = translations[lang];
+
+const steps = [
+  {
+    num: '1',
+    title: i18n.howItWorks.step1Title,
+    desc: i18n.howItWorks.step1Desc,
+    icon: '📤',
+  },
+  {
+    num: '2',
+    title: i18n.howItWorks.step2Title,
+    desc: i18n.howItWorks.step2Desc,
+    icon: '⚡',
+  },
+  {
+    num: '3',
+    title: i18n.howItWorks.step3Title,
+    desc: i18n.howItWorks.step3Desc,
+    icon: '📖',
+  },
+];
+---
+
+<section id="how-it-works" class="py-20 md:py-28 bg-gray-50">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl sm:text-4xl font-bold text-center mb-16" data-reveal="fade-up">
+      {i18n.howItWorks.headline}
+    </h2>
+
+    <!-- Desktop: sticky scroll -->
+    <div class="hidden md:block relative" style="height: 300vh;" id="how-it-works-sticky">
+      <div class="sticky top-24 h-[70vh] flex items-center">
+        <div class="w-full grid grid-cols-2 gap-16 items-center">
+          <!-- Left: step content -->
+          <div class="relative">
+            {steps.map((step, i) => (
+              <div
+                class="how-step absolute inset-0 flex flex-col justify-center transition-opacity duration-500"
+                data-step={i}
+                style={i === 0 ? '' : 'opacity: 0; pointer-events: none;'}
+              >
+                <div class="text-6xl mb-6">{step.icon}</div>
+                <div class="text-brand-green font-bold text-sm uppercase tracking-wider mb-2">Step {step.num}</div>
+                <h3 class="text-3xl font-bold mb-4">{step.title}</h3>
+                <p class="text-gray-600 text-lg">{step.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <!-- Right: phone visualization -->
+          <div class="flex justify-center">
+            <div class="relative bg-black rounded-[2.5rem] p-3 shadow-2xl w-[280px]">
+              <div class="bg-white rounded-[2rem] overflow-hidden">
+                <div class="bg-brand-green px-4 py-2 flex items-center gap-2 text-white text-xs">
+                  <span class="font-semibold">🎙️ Tom</span>
+                </div>
+                <div class="chat-container p-3 min-h-[350px] relative">
+                  <!-- Step 1: voice note -->
+                  <div class="how-phone-step absolute inset-3 transition-opacity duration-500" data-phone-step="0">
+                    <div class="chat-bubble chat-bubble-outgoing mt-16">
+                      <div class="voice-note-bar">
+                        <svg class="w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+                        <div class="voice-waveform">
+                          {Array.from({length: 16}).map((_, i) => (
+                            <span style={`height: ${6 + Math.sin(i * 0.7) * 10}px`}></span>
+                          ))}
+                        </div>
+                        <span class="text-xs text-gray-500">0:47</span>
+                      </div>
+                      <p class="text-[10px] text-gray-400 mt-1">Forwarded</p>
+                    </div>
+                  </div>
+
+                  <!-- Step 2: typing indicator -->
+                  <div class="how-phone-step absolute inset-3 transition-opacity duration-500 opacity-0" data-phone-step="1">
+                    <div class="chat-bubble chat-bubble-outgoing mt-8">
+                      <div class="voice-note-bar">
+                        <svg class="w-4 h-4 text-gray-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+                        <span class="text-xs text-gray-400">0:47</span>
+                      </div>
+                    </div>
+                    <div class="chat-bubble chat-bubble-incoming mt-2">
+                      <div class="flex gap-1 py-1 px-2">
+                        <span class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0s"></span>
+                        <span class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.15s"></span>
+                        <span class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.3s"></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Step 3: transcription result -->
+                  <div class="how-phone-step absolute inset-3 transition-opacity duration-500 opacity-0" data-phone-step="2">
+                    <div class="chat-bubble chat-bubble-incoming mt-4">
+                      <p class="text-[11px] leading-relaxed">"Hey, just wanted to follow up on the project proposal..."</p>
+                      <div class="chat-bubble-time">10:32</div>
+                    </div>
+                    <div class="chat-bubble chat-bubble-incoming mt-2">
+                      <p class="text-[11px] font-medium mb-1">Summary:</p>
+                      <p class="text-[11px]">📋 Project proposal follow-up<br/>✅ Option B recommended<br/>📅 Presentation Thursday</p>
+                      <div class="chat-bubble-time">10:32</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="w-24 h-1 bg-gray-600 rounded-full mx-auto mt-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile: stacked cards -->
+    <div class="md:hidden space-y-8" data-reveal-stagger>
+      {steps.map((step) => (
+        <div class="bg-white rounded-2xl p-6 shadow-md" data-reveal="fade-up">
+          <div class="text-4xl mb-4">{step.icon}</div>
+          <div class="text-brand-green font-bold text-sm uppercase tracking-wider mb-1">Step {step.num}</div>
+          <h3 class="text-xl font-bold mb-2">{step.title}</h3>
+          <p class="text-gray-600">{step.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const stickyContainer = document.getElementById('how-it-works-sticky');
+  if (stickyContainer && window.innerWidth >= 768) {
+    const steps = document.querySelectorAll('.how-step');
+    const phoneSteps = document.querySelectorAll('.how-phone-step');
+
+    window.addEventListener('scroll', () => {
+      const rect = stickyContainer.getBoundingClientRect();
+      const totalHeight = stickyContainer.offsetHeight;
+      const scrolled = -rect.top;
+      const progress = Math.max(0, Math.min(1, scrolled / (totalHeight - window.innerHeight)));
+
+      const stepIndex = Math.min(2, Math.floor(progress * 3));
+
+      steps.forEach((step, i) => {
+        const el = step as HTMLElement;
+        el.style.opacity = i === stepIndex ? '1' : '0';
+        el.style.pointerEvents = i === stepIndex ? 'auto' : 'none';
+      });
+
+      phoneSteps.forEach((step, i) => {
+        const el = step as HTMLElement;
+        el.style.opacity = i === stepIndex ? '1' : '0';
+      });
+    }, { passive: true });
+  }
+</script>

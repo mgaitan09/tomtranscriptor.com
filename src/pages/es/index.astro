@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/Nav.astro';
+import Hero from '../../components/Hero.astro';
+import Problem from '../../components/Problem.astro';
+import HowItWorks from '../../components/HowItWorks.astro';
+import ChatSimulation from '../../components/ChatSimulation.astro';
+import Features from '../../components/Features.astro';
+import Pricing from '../../components/Pricing.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTAFooter from '../../components/CTAFooter.astro';
+import WhatsAppButton from '../../components/WhatsAppButton.astro';
+
+const lang = 'es';
+---
+
+<BaseLayout>
+  <Nav lang={lang} />
+  <main>
+    <Hero lang={lang} />
+    <Problem lang={lang} />
+    <HowItWorks lang={lang} />
+    <ChatSimulation lang={lang} />
+    <Features lang={lang} />
+    <Pricing lang={lang} />
+    <FAQ lang={lang} />
+  </main>
+  <CTAFooter lang={lang} />
+  <WhatsAppButton />
+</BaseLayout>

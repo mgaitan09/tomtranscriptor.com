@@ -1,0 +1,64 @@
+---
+import { t, type Lang } from '../i18n/utils';
+import { translations } from '../i18n/translations';
+
+interface Props {
+  lang: 'en' | 'es' | 'pt';
+}
+
+const { lang } = Astro.props;
+const i18n = translations[lang];
+
+const softwareApp = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Tom the Transcriptor',
+  description: i18n.meta.description,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'WhatsApp',
+  url: 'https://tomtranscriptor.com',
+  author: {
+    '@type': 'Organization',
+    name: 'Beluga Capital Corp',
+    url: 'https://www.belugacapitalcorp.com',
+  },
+  offers: [
+    {
+      '@type': 'Offer',
+      name: 'Free',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    {
+      '@type': 'Offer',
+      name: 'Essentials',
+      price: '1.99',
+      priceCurrency: 'USD',
+      billingPeriod: 'month',
+    },
+    {
+      '@type': 'Offer',
+      name: 'Pro',
+      price: '3.99',
+      priceCurrency: 'USD',
+      billingPeriod: 'month',
+    },
+  ],
+};
+
+const faqPage = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: i18n.faq.items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(softwareApp)} />
+<script type="application/ld+json" set:html={JSON.stringify(faqPage)} />

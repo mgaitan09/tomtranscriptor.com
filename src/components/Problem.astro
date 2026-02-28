@@ -1,0 +1,44 @@
+---
+import { translations } from '../i18n/translations';
+
+interface Props {
+  lang: 'en' | 'es' | 'pt';
+}
+
+const { lang } = Astro.props;
+const i18n = translations[lang];
+---
+
+<section class="bg-brand-dark py-20 md:py-28">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-16" data-reveal="fade-up">
+      {i18n.problem.headline}
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12" data-reveal-stagger>
+      <!-- Stat 1 -->
+      <div class="text-center" data-reveal="fade-up">
+        <div class="text-5xl sm:text-6xl font-extrabold text-brand-green mb-2">
+          <span data-counter={i18n.problem.stat1Value}>0</span>{i18n.problem.stat1Suffix}
+        </div>
+        <p class="text-gray-400 text-lg">{i18n.problem.stat1Label}</p>
+      </div>
+
+      <!-- Stat 2 -->
+      <div class="text-center" data-reveal="fade-up">
+        <div class="text-5xl sm:text-6xl font-extrabold text-brand-green mb-2">
+          <span data-counter={i18n.problem.stat2Value}>0</span>{i18n.problem.stat2Suffix}
+        </div>
+        <p class="text-gray-400 text-lg">{i18n.problem.stat2Label}</p>
+      </div>
+
+      <!-- Stat 3 -->
+      <div class="text-center" data-reveal="fade-up">
+        <div class="text-5xl sm:text-6xl font-extrabold text-brand-green mb-2">
+          <span data-counter={i18n.problem.stat3Value}>0</span>{i18n.problem.stat3Suffix}
+        </div>
+        <p class="text-gray-400 text-lg">{i18n.problem.stat3Label}</p>
+      </div>
+    </div>
+  </div>
+</section>

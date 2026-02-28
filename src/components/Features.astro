@@ -1,0 +1,51 @@
+---
+import { translations } from '../i18n/translations';
+
+interface Props {
+  lang: 'en' | 'es' | 'pt';
+}
+
+const { lang } = Astro.props;
+const i18n = translations[lang];
+
+const features = [
+  {
+    icon: '⚡',
+    title: i18n.features.feature1Title,
+    desc: i18n.features.feature1Desc,
+  },
+  {
+    icon: '📝',
+    title: i18n.features.feature2Title,
+    desc: i18n.features.feature2Desc,
+  },
+  {
+    icon: '🌐',
+    title: i18n.features.feature3Title,
+    desc: i18n.features.feature3Desc,
+  },
+  {
+    icon: '🔒',
+    title: i18n.features.feature4Title,
+    desc: i18n.features.feature4Desc,
+  },
+];
+---
+
+<section id="features" class="py-20 md:py-28 bg-gray-50">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl sm:text-4xl font-bold text-center mb-16" data-reveal="fade-up">
+      {i18n.features.headline}
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8" data-reveal-stagger>
+      {features.map((feature) => (
+        <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow" data-reveal="fade-up">
+          <div class="text-4xl mb-4">{feature.icon}</div>
+          <h3 class="text-xl font-bold mb-2">{feature.title}</h3>
+          <p class="text-gray-600 leading-relaxed">{feature.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,121 @@
+---
+import { translations } from '../i18n/translations';
+import { localizedPath } from '../i18n/utils';
+import { WHATSAPP_URL } from '../i18n/plans';
+
+interface Props {
+  lang: 'en' | 'es' | 'pt';
+}
+
+const { lang } = Astro.props;
+const i18n = translations[lang];
+---
+
+<nav id="nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href={localizedPath(lang)} class="flex items-center gap-2 font-bold text-lg">
+        <span class="text-2xl">🎙️</span>
+        <span class="nav-text">Tom</span>
+      </a>
+
+      <!-- Desktop links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#how-it-works" class="nav-link text-sm font-medium hover:text-brand-green transition-colors">{i18n.nav.howItWorks}</a>
+        <a href="#features" class="nav-link text-sm font-medium hover:text-brand-green transition-colors">{i18n.nav.features}</a>
+        <a href="#pricing" class="nav-link text-sm font-medium hover:text-brand-green transition-colors">{i18n.nav.pricing}</a>
+        <a href="#faq" class="nav-link text-sm font-medium hover:text-brand-green transition-colors">{i18n.nav.faq}</a>
+
+        <!-- Language switcher -->
+        <div class="flex items-center gap-1 text-sm">
+          <a href="/" class:list={['px-1.5 py-0.5 rounded', lang === 'en' ? 'bg-brand-green text-white' : 'hover:text-brand-green']}>EN</a>
+          <a href="/es/" class:list={['px-1.5 py-0.5 rounded', lang === 'es' ? 'bg-brand-green text-white' : 'hover:text-brand-green']}>ES</a>
+          <a href="/pt/" class:list={['px-1.5 py-0.5 rounded', lang === 'pt' ? 'bg-brand-green text-white' : 'hover:text-brand-green']}>PT</a>
+        </div>
+
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener"
+          class="bg-brand-green hover:bg-brand-green-dark text-white px-4 py-2 rounded-full text-sm font-semibold transition-colors"
+        >
+          {i18n.nav.tryTom}
+        </a>
+      </div>
+
+      <!-- Mobile hamburger -->
+      <button id="menu-toggle" class="md:hidden p-2" aria-label="Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="md:hidden hidden bg-white border-t shadow-lg">
+    <div class="px-4 py-4 space-y-3">
+      <a href="#how-it-works" class="block text-sm font-medium py-2">{i18n.nav.howItWorks}</a>
+      <a href="#features" class="block text-sm font-medium py-2">{i18n.nav.features}</a>
+      <a href="#pricing" class="block text-sm font-medium py-2">{i18n.nav.pricing}</a>
+      <a href="#faq" class="block text-sm font-medium py-2">{i18n.nav.faq}</a>
+      <div class="flex gap-2 py-2">
+        <a href="/" class:list={['px-2 py-1 rounded text-sm', lang === 'en' ? 'bg-brand-green text-white' : 'border']}>EN</a>
+        <a href="/es/" class:list={['px-2 py-1 rounded text-sm', lang === 'es' ? 'bg-brand-green text-white' : 'border']}>ES</a>
+        <a href="/pt/" class:list={['px-2 py-1 rounded text-sm', lang === 'pt' ? 'bg-brand-green text-white' : 'border']}>PT</a>
+      </div>
+      <a
+        href={WHATSAPP_URL}
+        target="_blank"
+        rel="noopener"
+        class="block bg-brand-green text-white text-center px-4 py-2.5 rounded-full text-sm font-semibold"
+      >
+        {i18n.nav.tryTom}
+      </a>
+    </div>
+  </div>
+</nav>
+
+<script>
+  // Nav scroll behavior
+  const nav = document.getElementById('nav')!;
+  const hero = document.getElementById('hero');
+
+  function updateNav() {
+    const scrolled = window.scrollY > (hero?.offsetHeight || 400) - 100;
+    if (scrolled) {
+      nav.classList.add('bg-white', 'shadow-md');
+      nav.classList.remove('bg-transparent');
+      nav.querySelectorAll('.nav-text, .nav-link').forEach(el => {
+        el.classList.remove('text-white');
+        el.classList.add('text-gray-800');
+      });
+    } else {
+      nav.classList.remove('bg-white', 'shadow-md');
+      nav.classList.add('bg-transparent');
+      nav.querySelectorAll('.nav-text, .nav-link').forEach(el => {
+        el.classList.add('text-white');
+        el.classList.remove('text-gray-800');
+      });
+    }
+  }
+
+  updateNav();
+  window.addEventListener('scroll', updateNav, { passive: true });
+
+  // Mobile menu toggle
+  const toggle = document.getElementById('menu-toggle')!;
+  const menu = document.getElementById('mobile-menu')!;
+
+  toggle.addEventListener('click', () => {
+    menu.classList.toggle('hidden');
+  });
+
+  // Close mobile menu on link click
+  menu.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', () => {
+      menu.classList.add('hidden');
+    });
+  });
+</script>

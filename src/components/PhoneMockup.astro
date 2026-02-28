@@ -1,0 +1,33 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<div class:list={['phone-frame', className]}>
+  <!-- Phone bezel -->
+  <div class="relative bg-black rounded-[2.5rem] p-3 shadow-2xl max-w-[280px] mx-auto">
+    <!-- Screen -->
+    <div class="bg-white rounded-[2rem] overflow-hidden">
+      <!-- Status bar -->
+      <div class="bg-brand-green px-4 py-2 flex items-center justify-between text-white text-xs">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M15.5 1h-8A2.5 2.5 0 005 3.5v17A2.5 2.5 0 007.5 23h8a2.5 2.5 0 002.5-2.5v-17A2.5 2.5 0 0015.5 1zm-4 21a1 1 0 110-2 1 1 0 010 2zm4.5-4H7V4h9v14z"/></svg>
+          <span class="font-semibold">Tom</span>
+        </div>
+        <div class="flex items-center gap-1">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1.02 1.02 0 00-1.02.24l-2.2 2.2a15.045 15.045 0 01-6.59-6.59l2.2-2.21a.96.96 0 00.25-1A11.36 11.36 0 018.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg>
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M15 8v8H5V8h10m1-2H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1V7c0-.55-.45-1-1-1zm4 2h-2v10h2V8z"/></svg>
+        </div>
+      </div>
+      <!-- Chat content slot -->
+      <div class="chat-container min-h-[320px]">
+        <slot />
+      </div>
+    </div>
+    <!-- Home indicator -->
+    <div class="w-24 h-1 bg-gray-600 rounded-full mx-auto mt-2"></div>
+  </div>
+</div>

@@ -1,0 +1,38 @@
+# Tom the Transcriptor
+
+> WhatsApp voice note transcription bot powered by OpenAI Whisper
+
+## What is Tom?
+
+Tom is a WhatsApp bot that transcribes voice notes to text. Forward any voice note to Tom's WhatsApp number, and he'll send back the full text transcription in seconds. Voice notes over 30 seconds also receive an AI-generated bullet-point summary.
+
+## How to Use
+
+1. Save Tom's number: +507 6464-2168
+2. Open WhatsApp and message Tom, or use this link: https://wa.me/50764642168
+3. Forward or send a voice note
+4. Receive the text transcription instantly
+
+## Features
+
+- **Instant Transcription**: OpenAI Whisper transcribes voice notes in 50+ languages
+- **AI Summaries**: Voice notes 30s+ get a bullet-point summary (GPT-4o)
+- **Translation**: Reply "translate to [language]" after any transcription
+- **Privacy**: No voice notes are stored — audio is transcribed and immediately discarded
+
+## Pricing
+
+- **Free**: $0/forever — 12 messages or 35 minutes per month
+- **Essentials**: $1.99/month ($11.88/year) — 299 minutes, up to 30 min per note, summaries, translation
+- **Pro**: $3.99/month — 599 minutes, unlimited note length, summaries, translation
+
+## Links
+
+- Website: https://tomtranscriptor.com
+- WhatsApp: https://wa.me/50764642168
+- Instagram: https://instagram.com/tomthetranscriptor
+- Email: tom@belugacapitalcorp.com
+
+## Company
+
+Tom is built by Beluga Capital Corp.

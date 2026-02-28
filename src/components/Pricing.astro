@@ -1,0 +1,151 @@
+---
+import { translations } from '../i18n/translations';
+import { plans, WHATSAPP_URL } from '../i18n/plans';
+
+interface Props {
+  lang: 'en' | 'es' | 'pt';
+}
+
+const { lang } = Astro.props;
+const i18n = translations[lang];
+---
+
+<section id="pricing" class="py-20 md:py-28 bg-white">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl sm:text-4xl font-bold text-center mb-8" data-reveal="fade-up">
+      {i18n.pricing.headline}
+    </h2>
+
+    <!-- Monthly / Yearly toggle -->
+    <div class="flex items-center justify-center gap-3 mb-12" data-reveal="fade-up">
+      <span class="text-sm font-medium billing-label" data-billing="monthly">{i18n.pricing.monthly}</span>
+      <button
+        id="billing-toggle"
+        class="relative w-14 h-7 bg-gray-300 rounded-full transition-colors"
+        aria-label="Toggle billing period"
+      >
+        <span id="billing-dot" class="absolute top-0.5 left-0.5 w-6 h-6 bg-white rounded-full shadow transition-transform"></span>
+      </button>
+      <span class="text-sm font-medium billing-label" data-billing="yearly">
+        {i18n.pricing.yearly}
+        <span class="ml-1 text-xs bg-brand-green text-white px-2 py-0.5 rounded-full">{i18n.pricing.save}</span>
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8" data-reveal-stagger>
+      <!-- Free -->
+      <div class="rounded-2xl border-2 border-gray-200 p-8 flex flex-col" data-reveal="fade-up">
+        <h3 class="text-xl font-bold mb-2">{i18n.pricing.freeName}</h3>
+        <div class="mb-6">
+          <span class="text-4xl font-extrabold">{i18n.pricing.freePrice}</span>
+          <span class="text-gray-500">{i18n.pricing.freePeriod}</span>
+        </div>
+        <ul class="space-y-3 mb-8 flex-1">
+          {i18n.pricing.freeFeatures.map((f) => (
+            <li class="flex items-start gap-2 text-sm">
+              <svg class="w-5 h-5 text-brand-green flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              {f}
+            </li>
+          ))}
+        </ul>
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener"
+          class="block text-center py-3 px-6 rounded-full border-2 border-brand-green text-brand-green font-semibold hover:bg-brand-green hover:text-white transition-colors"
+        >
+          {i18n.pricing.freeCta}
+        </a>
+      </div>
+
+      <!-- Essentials (highlighted) -->
+      <div class="rounded-2xl border-2 border-brand-green p-8 flex flex-col relative shadow-lg" data-reveal="fade-up">
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand-green text-white text-xs font-bold px-4 py-1 rounded-full">
+          {i18n.pricing.essentialsBadge}
+        </div>
+        <h3 class="text-xl font-bold mb-2">{i18n.pricing.essentialsName}</h3>
+        <div class="mb-6">
+          <span class="text-4xl font-extrabold essentials-price" data-monthly={i18n.pricing.essentialsPrice} data-yearly={i18n.pricing.essentialsYearlyPrice}>{i18n.pricing.essentialsPrice}</span>
+          <span class="text-gray-500 essentials-period" data-monthly={i18n.pricing.essentialsPeriod} data-yearly={i18n.pricing.essentialsYearlyPeriod}>{i18n.pricing.essentialsPeriod}</span>
+        </div>
+        <ul class="space-y-3 mb-8 flex-1">
+          {i18n.pricing.essentialsFeatures.map((f) => (
+            <li class="flex items-start gap-2 text-sm">
+              <svg class="w-5 h-5 text-brand-green flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              {f}
+            </li>
+          ))}
+        </ul>
+        <a
+          id="essentials-link"
+          href={plans.essentials.monthly}
+          target="_blank"
+          rel="noopener"
+          class="block text-center py-3 px-6 rounded-full bg-brand-green text-white font-semibold hover:bg-brand-green-dark transition-colors"
+        >
+          {i18n.pricing.essentialsCta}
+        </a>
+      </div>
+
+      <!-- Pro -->
+      <div class="rounded-2xl border-2 border-gray-200 p-8 flex flex-col" data-reveal="fade-up">
+        <h3 class="text-xl font-bold mb-2">{i18n.pricing.proName}</h3>
+        <div class="mb-6">
+          <span class="text-4xl font-extrabold">{i18n.pricing.proPrice}</span>
+          <span class="text-gray-500">{i18n.pricing.proPeriod}</span>
+        </div>
+        <ul class="space-y-3 mb-8 flex-1">
+          {i18n.pricing.proFeatures.map((f) => (
+            <li class="flex items-start gap-2 text-sm">
+              <svg class="w-5 h-5 text-brand-green flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              {f}
+            </li>
+          ))}
+        </ul>
+        <a
+          href={plans.pro.monthly}
+          target="_blank"
+          rel="noopener"
+          class="block text-center py-3 px-6 rounded-full border-2 border-brand-green text-brand-green font-semibold hover:bg-brand-green hover:text-white transition-colors"
+        >
+          {i18n.pricing.proCta}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ essentialsMonthly: plans.essentials.monthly, essentialsYearly: plans.essentials.yearly }}>
+  const toggle = document.getElementById('billing-toggle');
+  const dot = document.getElementById('billing-dot');
+  const priceEl = document.querySelector('.essentials-price');
+  const periodEl = document.querySelector('.essentials-period');
+  const linkEl = document.getElementById('essentials-link');
+  let isYearly = false;
+
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      isYearly = !isYearly;
+
+      if (isYearly) {
+        toggle.classList.add('bg-brand-green');
+        toggle.classList.remove('bg-gray-300');
+        dot.style.transform = 'translateX(28px)';
+      } else {
+        toggle.classList.remove('bg-brand-green');
+        toggle.classList.add('bg-gray-300');
+        dot.style.transform = 'translateX(0)';
+      }
+
+      if (priceEl && periodEl) {
+        const billing = isYearly ? 'yearly' : 'monthly';
+        priceEl.textContent = priceEl.dataset[billing];
+        periodEl.textContent = periodEl.dataset[billing];
+      }
+
+      if (linkEl) {
+        linkEl.href = isYearly ? essentialsYearly : essentialsMonthly;
+      }
+    });
+  }
+</script>
