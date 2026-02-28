@@ -49,7 +49,7 @@ const steps = [
                 style={i === 0 ? '' : 'opacity: 0; pointer-events: none;'}
               >
                 <div class="text-6xl mb-6">{step.icon}</div>
-                <div class="text-brand-green font-bold text-sm uppercase tracking-wider mb-2">Step {step.num}</div>
+                <div class="text-brand-green font-bold text-sm uppercase tracking-wider mb-2">{i18n.howItWorks.stepLabel} {step.num}</div>
                 <h3 class="text-3xl font-bold mb-4">{step.title}</h3>
                 <p class="text-gray-600 text-lg">{step.desc}</p>
               </div>
@@ -76,7 +76,7 @@ const steps = [
                         </div>
                         <span class="text-xs text-gray-500">0:47</span>
                       </div>
-                      <p class="text-[10px] text-gray-400 mt-1">Forwarded</p>
+                      <p class="text-[10px] text-gray-400 mt-1">{i18n.howItWorks.demoForwarded}</p>
                     </div>
                   </div>
 
@@ -100,12 +100,16 @@ const steps = [
                   <!-- Step 3: transcription result -->
                   <div class="how-phone-step absolute inset-3 transition-opacity duration-500 opacity-0" data-phone-step="2">
                     <div class="chat-bubble chat-bubble-incoming mt-4">
-                      <p class="text-[11px] leading-relaxed">"Hey, just wanted to follow up on the project proposal..."</p>
+                      <p class="text-[11px] leading-relaxed">{i18n.howItWorks.demoPreviewQuote}</p>
                       <div class="chat-bubble-time">10:32</div>
                     </div>
                     <div class="chat-bubble chat-bubble-incoming mt-2">
-                      <p class="text-[11px] font-medium mb-1">Summary:</p>
-                      <p class="text-[11px]">📋 Project proposal follow-up<br/>✅ Option B recommended<br/>📅 Presentation Thursday</p>
+                      <p class="text-[11px] font-medium mb-1">{i18n.howItWorks.demoSummaryLabel}</p>
+                      <p class="text-[11px]">
+                        {i18n.howItWorks.demoSummaryBullets[0]}<br/>
+                        {i18n.howItWorks.demoSummaryBullets[1]}<br/>
+                        {i18n.howItWorks.demoSummaryBullets[2]}
+                      </p>
                       <div class="chat-bubble-time">10:32</div>
                     </div>
                   </div>
@@ -123,7 +127,7 @@ const steps = [
       {steps.map((step) => (
         <div class="bg-white rounded-2xl p-6 shadow-md" data-reveal="fade-up">
           <div class="text-4xl mb-4">{step.icon}</div>
-          <div class="text-brand-green font-bold text-sm uppercase tracking-wider mb-1">Step {step.num}</div>
+          <div class="text-brand-green font-bold text-sm uppercase tracking-wider mb-1">{i18n.howItWorks.stepLabel} {step.num}</div>
           <h3 class="text-xl font-bold mb-2">{step.title}</h3>
           <p class="text-gray-600">{step.desc}</p>
         </div>

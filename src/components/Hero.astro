@@ -39,13 +39,17 @@ const i18n = translations[lang];
             </div>
             <!-- Tom's transcription -->
             <div class="chat-bubble chat-bubble-incoming">
-              <p class="text-xs leading-relaxed">"Hey, just wanted to follow up on the project proposal. I think we should go with option B..."</p>
+              <p class="text-xs leading-relaxed">{i18n.hero.demoTranscription}</p>
               <div class="chat-bubble-time">10:32 AM</div>
             </div>
             <!-- Summary -->
             <div class="chat-bubble chat-bubble-incoming">
-              <p class="text-xs font-medium mb-1">This is a summary of your voice note.</p>
-              <p class="text-xs">📋 Follow-up on project proposal<br/>✅ Recommends option B<br/>📅 Presentation next Thursday</p>
+              <p class="text-xs font-medium mb-1">{i18n.hero.demoSummaryTitle}</p>
+              <p class="text-xs">
+                {i18n.hero.demoSummaryBullets[0]}<br/>
+                {i18n.hero.demoSummaryBullets[1]}<br/>
+                {i18n.hero.demoSummaryBullets[2]}
+              </p>
               <div class="chat-bubble-time">10:33 AM</div>
             </div>
           </div>
